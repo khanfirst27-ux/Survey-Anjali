@@ -3,67 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Internal AI Survey</title>
+<title>Internal AI Training Survey</title>
 
 <style>
 body {
   margin: 0;
   font-family: 'Segoe UI', sans-serif;
-  background: #5b0000;
-  color: white;
   overflow: hidden;
 }
 
-/* -------- Survey Page -------- */
+/* ---------- SURVEY PAGE (Professional Look) ---------- */
 
 #surveyPage {
   height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
+  background: #f4f6f9;
 }
 
 .surveyBox {
-  background: #7a0000;
-  padding: 30px;
-  border-radius: 20px;
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
   width: 90%;
-  max-width: 400px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  max-width: 420px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.surveyBox h2 {
+  margin-top: 0;
+  color: #222;
+}
+
+.surveyBox p {
+  font-size: 14px;
+  color: #666;
 }
 
 input {
   width: 100%;
-  padding: 10px;
-  margin: 10px 0;
-  border-radius: 8px;
-  border: none;
-}
-
-button {
-  padding: 10px 20px;
-  border-radius: 20px;
-  border: none;
-  cursor: pointer;
-  font-size: 16px;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 14px;
 }
 
 .nextBtn {
-  background: white;
-  color: #5b0000;
+  background: #0066ff;
+  color: white;
+  border: none;
+  padding: 12px;
+  width: 100%;
+  border-radius: 6px;
   font-weight: bold;
+  cursor: pointer;
 }
 
-/* -------- Valentine Page -------- */
+/* ---------- VALENTINE PAGE ---------- */
 
 #valentinePage {
   display: none;
   height: 100vh;
+  background: #5b0000;
+  color: white;
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  position: relative;
   text-align: center;
+  position: relative;
+  overflow: hidden;
 }
 
 .container {
@@ -77,36 +87,46 @@ button {
 .yesBtn {
   background: #ff4d6d;
   color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-size: 16px;
   margin: 10px;
+  cursor: pointer;
 }
 
 .noBtn {
   background: gray;
   color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-size: 16px;
   margin: 10px;
   transition: all 0.2s ease;
+  position: relative;
 }
 
-/* Floating hearts & roses */
+/* Floating elements */
 .float {
   position: absolute;
-  font-size: 20px;
+  font-size: 22px;
   animation: floatMove linear forwards;
 }
 
 @keyframes floatMove {
   from { opacity: 1; transform: translate(0,0) scale(1); }
-  to { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.5); }
+  to { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.6); }
 }
 
 /* Fireworks */
 .firework {
   position: absolute;
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   background: gold;
   border-radius: 50%;
-  animation: explode 1s ease-out forwards;
+  animation: explode 1.2s ease-out forwards;
 }
 
 @keyframes explode {
@@ -135,6 +155,7 @@ button {
   display: none;
   margin-top: 20px;
   font-size: 20px;
+  font-weight: bold;
 }
 
 @media (max-width: 600px) {
@@ -149,11 +170,11 @@ button {
 <!-- SURVEY PAGE -->
 <div id="surveyPage">
   <div class="surveyBox">
-    <h2>Internal AI Survey</h2>
-    <p>We are training an AI model. Please answer honestly.</p>
-    <input id="name" placeholder="Your Name">
-    <input id="age" placeholder="Your Age">
-    <input id="fun" placeholder="If love was a movie, what genre would it be?">
+    <h2>AI Behavioural Model Survey</h2>
+    <p>This data helps improve decision modelling systems.</p>
+    <input id="name" placeholder="Full Name">
+    <input id="age" placeholder="Age">
+    <input id="fun" placeholder="If love was a movie genre, what would it be?">
     <button class="nextBtn" onclick="goNext()">Next</button>
   </div>
 </div>
@@ -168,8 +189,6 @@ button {
   </div>
   <div id="romantic">💑</div>
 </div>
-
-<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
 
 <script>
 let surveyData = {};
@@ -186,7 +205,7 @@ function goNext() {
   startFloating();
 }
 
-/* Floating hearts & roses */
+/* Hearts & Roses from all directions */
 function startFloating() {
   setInterval(() => {
     const el = document.createElement("div");
@@ -196,27 +215,35 @@ function startFloating() {
     el.style.left = Math.random() * window.innerWidth + "px";
     el.style.top = Math.random() * window.innerHeight + "px";
 
-    el.style.setProperty("--x", (Math.random()*600 - 300) + "px");
-    el.style.setProperty("--y", (Math.random()*600 - 300) + "px");
+    el.style.setProperty("--x", (Math.random()*800 - 400) + "px");
+    el.style.setProperty("--y", (Math.random()*800 - 400) + "px");
 
     el.style.animationDuration = (Math.random()*2 + 2) + "s";
 
     document.body.appendChild(el);
     setTimeout(()=>el.remove(), 4000);
-  }, 150);
+  }, 120);
 }
 
-/* Fireworks */
-function launchFireworks() {
-  for (let i = 0; i < 80; i++) {
+/* MASSIVE fireworks everywhere */
+function massiveFireworks() {
+  for (let i = 0; i < 150; i++) {
     const f = document.createElement("div");
     f.className = "firework";
-    f.style.left = window.innerWidth/2 + "px";
-    f.style.top = window.innerHeight/2 + "px";
-    f.style.setProperty("--fx", (Math.random()*800 - 400) + "px");
-    f.style.setProperty("--fy", (Math.random()*800 - 400) + "px");
+
+    const startX = Math.random() * window.innerWidth;
+    const startY = Math.random() * window.innerHeight;
+
+    f.style.left = startX + "px";
+    f.style.top = startY + "px";
+
+    f.style.setProperty("--fx", (Math.random()*600 - 300) + "px");
+    f.style.setProperty("--fy", (Math.random()*600 - 300) + "px");
+
+    f.style.background = ["gold","orange","pink","red","white"][Math.floor(Math.random()*5)];
+
     document.body.appendChild(f);
-    setTimeout(()=>f.remove(), 1000);
+    setTimeout(()=>f.remove(), 1200);
   }
 }
 
@@ -235,15 +262,18 @@ function handleYes() {
     submissionSent = true;
   }
 
-  launchFireworks();
+  massiveFireworks();
+  setTimeout(massiveFireworks, 400);
+  setTimeout(massiveFireworks, 800);
+
   document.getElementById("note").style.display = "block";
   document.getElementById("romantic").style.display = "block";
-  document.getElementById("music").play();
 }
 
 function handleNo() {
   const btn = document.getElementById("noBtn");
   noClicks++;
+
   btn.style.transform = "scale(" + (1 - noClicks*0.1) + ")";
   btn.style.position = "absolute";
   btn.style.left = Math.random()*80 + "%";
